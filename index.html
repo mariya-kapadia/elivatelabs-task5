@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoga Studio</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">HEALTH FIRST <span>Yoga Classes</span></div>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+        <nav id="menu">
+            <ul>
+                <li><a href="#" onclick="closeMenu()">Home</a></li>
+                <li><a href="#" onclick="closeMenu()">About</a></li>
+                <li><a href="#" onclick="closeMenu()">Classes</a></li>
+                <li><a href="#" onclick="closeMenu()">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Find Your Inner Balance</h1>
+            <p>Experience peace, flexibility, and strength with expert-guided yoga sessions.</p>
+            <button>Join a Class</button>
+        </div>
+    </section>
+
+    <section class="about">
+        <h2>About Our Yoga Studio</h2>
+        <p>We help individuals connect with their mind, body, and soul through structured and calming yoga sessions. 
+        Our classes focus on breathing, posture, and relaxation techniques.</p>
+    </section>
+
+    <section class="services">
+        <h2>Our Classes</h2>
+        <div class="service-boxes">
+            <div class="box">
+                <h3>Hatha Yoga</h3>
+                <p>Improve flexibility and posture with beginner-friendly exercises.</p>
+            </div>
+            <div class="box">
+                <h3>Vinyasa Yoga</h3>
+                <p>Boost strength with fluid movement and breathing alignment.</p>
+            </div>
+            <div class="box">
+                <h3>Meditation</h3>
+                <p>Calm your mind and improve focus through guided meditation.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Health First Yoga classes | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById("menu");
+            menu.classList.toggle("active");
+        }
+
+        function closeMenu() {
+            const menu = document.getElementById("menu");
+            menu.classList.remove("active");
+        }
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById("menu");
+            const hamburger = document.querySelector(".hamburger");
+            const isClickInsideMenu = menu.contains(event.target);
+            const isClickOnHamburger = hamburger.contains(event.target);
+            
+            if (!isClickInsideMenu && !isClickOnHamburger && menu.classList.contains("active")) {
+                menu.classList.remove("active");
+            }
+        });
+    </script>
+</body>
+</html>
